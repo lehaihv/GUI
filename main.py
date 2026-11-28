@@ -24,8 +24,8 @@ class MQTTBridge(QObject):
         super().__init__()
         
         # MQTT Broker Configuration
-        self.broker = "broker.hivemq.com"
-        self.port = 8883  # TLS port
+        self.broker = "broker.emqx.io"   #"broker.hivemq.com"
+        self.port = 1883                 #8883  # TLS port
         self.client_id = "python_gui_controller_v3" 
         
         # Internal State Tracking
@@ -59,7 +59,7 @@ class MQTTBridge(QObject):
         self.client.on_message = self._on_message
         
         # Enable TLS/SSL encryption for secure connection
-        self.client.tls_set(cert_reqs=ssl.CERT_REQUIRED, tls_version=ssl.PROTOCOL_TLS)
+        #self.client.tls_set(cert_reqs=ssl.CERT_REQUIRED, tls_version=ssl.PROTOCOL_TLS)
         
         # Emit initial state to QML
         self._emit_all()
